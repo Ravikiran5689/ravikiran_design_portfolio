@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalluru Ravi Kiran | Graphic Designer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #8a8aff;
+            --primary-light: #a0a0ff;
+            --secondary: white;
+            --dark: #0a0a0a;
+            --light: #1a1a1a;
+            --gray: #ffffff; /* Changed from #a0a0a0 to white */
+            --transition: all 0.3s ease;
+            --card-bg: #1e1e1e;
+            --accent: #ff6b6b;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: #ffffff; /* Changed to white */
+            line-height: 1.6;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            color: #ffffff; /* Changed to white */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        .section {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .section-title h2 {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: var(--secondary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: var(--dark);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 4px 15px rgba(138, 138, 255, 0.3);
+        }
+
+        .btn:hover {
+            background: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(138, 138, 255, 0.4);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: rgba(10, 10, 10, 0.9);
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.5);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            font-family:"Helvetica";
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .nav-links {
+            display: flex;
+        }
+
+        .nav-links li {
+            margin-left: 35px;
+        }
+
+        .nav-links a {
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            font-size: 1.1rem;
+            color: #ffffff; /* Changed to white */
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: -5px;
+            left: 0;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: #ffffff; /* Changed to white */
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--light) 0%, var(--dark) 100%);
+            color: white;
+            padding: 180px 0 120px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" opacity="0.05"><polygon fill="%238a8aff" points="0,1000 1000,0 1000,1000"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.2;
+            color: #ffffff; /* Changed to white */
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: #ffffff; /* Changed from var(--gray) to white */
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid white;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark);
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #ffffff; /* Changed from var(--gray) to white */
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-image {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 20px;
+            left: 20px;
+            z-index: -1;
+            border-radius: 10px;
+        }
+
+        .about-image img {
+            max-width: 400px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Skills Section */
+        .skills {
+            background-color: var(--light);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            border: 1px solid #333;
+            position: relative;
+            overflow: hidden;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--primary);
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .skill-item i {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .skill-item h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            color: #ffffff; /* Changed to white */
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .skill-item p {
+            color: #ffffff; /* Changed from var(--gray) to white */
+        }
+
+        /* Portfolio Section */
+        .portfolio-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 50px;
+            gap: 15px;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--card-bg);
+            color: white;
+            border: 1px solid #444;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: var(--dark);
+            border-color: var(--primary);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .portfolio-item {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid #333;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            border-color: var(--primary);
+        }
+
+        .portfolio-img {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-img img {
+            transform: scale(1.1);
+        }
+
+        .portfolio-info {
+            padding: 25px;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+            font-size: 1.4rem;
+        }
+
+        .portfolio-info p {
+            color: #ffffff; /* Changed from var(--gray) to white */
+            font-size: 0.95rem;
+        }
+
+        .portfolio-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(42, 42, 114, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover .portfolio-overlay {
+            opacity: 1;
+        }
+
+        .portfolio-overlay a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 10px;
+            background: var(--secondary);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .portfolio-overlay a:hover {
+            transform: scale(1.1);
+            background: var(--primary);
+        }
+
+        /* Project Folder Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: var(--light);
+            margin: 50px auto;
+            width: 95%;
+            max-width: 1200px;
+            border-radius: 15px;
+            padding: 40px;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #ffffff; /* Changed from var(--gray) to white */
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .project-header {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #333;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .project-header h2 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 2.2rem;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .project-header p {
+            color: #ffffff; /* Changed from var(--gray) to white */
+            font-size: 1.1rem;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .project-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .project-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: var(--transition);
+        }
+
+        .project-image:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .project-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .project-description {
+            margin-bottom: 40px;
+            color: #ffffff; /* Changed from var(--gray) to white */
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: var(--light);
+            color: white;
+        }
+
+        .contact .section-title h2 {
+            color: var(--primary);
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 60px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-info-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            transition: var(--transition);
+            border: 1px solid #333;
+        }
+
+        .contact-info-item:hover {
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-info-item i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-right: 20px;
+            width: 40px;
+            text-align: center;
+        }
+
+        .contact-info-item h3 {
+            margin-bottom: 5px;
+            font-size: 1.3rem;
+            color: #ffffff; /* Changed to white */
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        .contact-info-item p {
+            color: #ffffff; /* Changed from var(--gray) to white */
+        }
+
+        .contact-form {
+            flex: 1;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid #333;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px 20px;
+            border: 1px solid #444;
+            border-radius: 8px;
+            background: var(--dark);
+            color: white;
+            font-size: 1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(138, 138, 255, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: #cccccc; /* Lighter placeholder text for better visibility */
+        }
+
+        textarea.form-control {
+            min-height: 180px;
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: white;
+            text-align: center;
+            padding: 50px 0 30px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            gap: 20px;
+        }
+
+        .social-links a {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            font-size: 1.3rem;
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+        }
+
+        .copyright {
+            color: #ffffff; /* Changed from var(--gray) to white */
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1100px) {
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-content {
+                flex-direction: column;
+            }
+            
+            .about-image {
+                order: -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 15px 0;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--light);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 50px;
+                transition: var(--transition);
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 20px 0;
+            }
+            
+            .nav-links a {
+                color: white;
+                font-size: 1.3rem;
+            }
+            
+            .hamburger {
+                display: block;
+                color: var(--primary);
+                z-index: 1001;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+            
+            .section-title h2 {
+                font-size: 2.2rem;
+            }
+            
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .project-gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-form {
+                padding: 30px 20px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            .portfolio-filters {
+                gap: 10px;
+            }
+            
+            .filter-btn {
+                padding: 8px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo">Kalluru<span> Ravi Kiran</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="hamburger">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Creative Graphic Designer</h1>
+                <p>Transforming abstract ideas into eye-catching visuals with passion, precision, and a deep understanding of design principles.</p>
+                <div class="hero-btns">
+                    <a href="#portfolio" class="btn">View My Work</a>
+                    <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="section" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>About Me</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Creative Graphic Designer</h3>
+                    <p>I am a highly creative and detail-oriented graphic designer with one year of freelance experience in creating compelling visual designs. My expertise spans across Adobe InDesign, Photoshop, Illustrator, and Canva.</p>
+                    <p>I specialize in producing impactful designs such as flyers, posters, magazines, and branding materials that enhance communication and identity. I thrive on transforming abstract ideas into eye-catching visuals, and I approach every project with a blend of passion, precision, and a deep understanding of design principles.</p>
+                    <p>As the Design Club Head at Raghu Engineering College, I've organized and led design competitions and workshops, further honing my leadership and creative direction skills.</p>
+                    <a href="#contact" class="btn">Hire Me</a>
+                </div>
+                <div class="about-image">
+                    <!-- Placeholder for profile image -->
+                    <img src="image 11.jpg" alt="Kalluru Ravi Kiran">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section class="section skills" id="skills">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Skills</h2>
+            </div>
+            <div class="skills-container">
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe InDesign</h3>
+                    <p>Professional layout design for magazines, brochures, and publications.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe Photoshop</h3>
+                    <p>Photo editing, manipulation, and creative compositing.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-adobe"></i>
+                    <h3>Adobe Illustrator</h3>
+                    <p>Vector graphics, logos, and illustration work.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-palette"></i>
+                    <h3>Canva</h3>
+                    <p>Quick and efficient design creation for social media and marketing.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fab fa-figma"></i>
+                    <h3>Figma</h3>
+                    <p>UI/UX design and prototyping for digital products.</p>
+                </div>
+                <div class="skill-item">
+                    <i class="fas fa-edit"></i>
+                    <h3>Photopea</h3>
+                    <p>Online image editing with Photoshop-like functionality.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="section" id="portfolio">
+        <div class="container">
+            <div class="section-title">
+                <h2>My Portfolio</h2>
+            </div>
+            <div class="portfolio-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="flyers">Flyers</button>
+                <button class="filter-btn" data-filter="magazines">Magazines</button>
+                <button class="filter-btn" data-filter="posters">Posters</button>
+                <button class="filter-btn" data-filter="logos">Logos</button>
+                <button class="filter-btn" data-filter="mockups">Mockups</button>
+                <button class="filter-btn" data-filter="thumbnails">Thumbnails</button>
+            </div>
+            <div class="portfolio-grid">
+                <!-- Portfolio items will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Project Folder Modal -->
+    <div class="modal" id="projectModal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="project-header">
+                <h2 id="projectTitle">Project Title</h2>
+                <p id="projectCategory">Category</p>
+            </div>
+            <div class="project-gallery" id="projectGallery">
+                <!-- Project images will be dynamically added here -->
+            </div>
+            <div class="project-description" id="projectDescription">
+                <!-- Project description will be dynamically added here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Section -->
+    <section class="section contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Contact Me</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>krk5679@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone</h3>
+                            <p>+91 9618649353</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Srikakulam, Andhra Pradesh</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-graduation-cap"></i>
+                        <div>
+                            <h3>Education</h3>
+                            <p>B.Tech in ECE, Raghu Engineering College</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-control" placeholder="Your Email" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Subject" required>
+                        </div>
+                        <div class="form-group">
+                            <textarea class="form-control" placeholder="Your Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="social-links">
+                <a href="https://www.behance.net/ravikiran98"><i class="fab fa-behance"></i></a>
+                <a href="https://dribbble.com/Ravi5679"><i class="fab fa-dribbble"></i></a>
+                <a href="https://www.instagram.com/simply__graphic?igsh=MWFibzYxbmE4Yjl0bg=="><i class="fab fa-instagram"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 Kalluru Ravi Kiran. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Portfolio Data
+        const portfolioItems = [
+            {
+                id: 1,
+                title: "Event Flyers",
+                category: "flyers",
+                image: "Posters (14).png",
+                description: "Created visually dynamic flyers for various events including Afro music nights, artist promotions, and special events. Each design captures the energy and theme of the event with vibrant colors, dynamic typography, and compelling imagery that draws attention and communicates the event's essence effectively.",
+                images: [
+                    "AFROMUSIC.png",
+                    "ANIRUDH FLYER.jpg",
+                    "Add a heading.png",
+                    "justin.jpg",
+                    "weekend flyer 2.jpg"
+                ]
+            },
+            {
+                id: 2,
+                title: "Magazine Covers",
+                category: "magazines",
+                image: "Posters (11).png",
+                description: "Designed technical and fashion magazine cover pages for college publications and other clients. The designs balance technical information with visual appeal to attract readers while maintaining a professional aesthetic. Each cover tells a story and sets the tone for the content within.",
+                images: [
+                    "Magazine Cover Page 1.jpg",
+                    "fashion.jpeg",
+                    "Technology Magazine.png",
+                    "TECHNICAL (3)_page-0001.jpg",
+                    "TECHNICAL.jpg"
+                ]
+            },
+            {
+                id: 3,
+                title: "Creative Posters",
+                category: "posters",
+                image: "Posters (12).png",
+                description: "Designed a diverse collection of posters for various purposes including brand promotions, events, and artistic expressions. Each poster combines striking visuals with clear messaging to create impactful communication pieces that capture attention and convey information effectively.",
+                images: [
+                    "Delicious.png",
+                    "Nike shoe.jpg",
+                    "SPRITE POSTER.jpg",
+                    "poster og.jpg",
+                    "BEAST BOWL.png",
+                    "OG FAN MADE POSTER.jpg",
+                    "Untitled.jpg",
+                    "ROHIT.jpg",
+                    "Untitled-1.jpg"
+                ]
+            },
+            {
+                id: 4,
+                title: "Logo Designs",
+                category: "logos",
+                image: "Posters (10).png",
+                description: "Crafted unique and memorable logos for various brands and projects. Each logo is designed to represent the brand's identity, values, and personality while being versatile enough to work across different applications and mediums.",
+                images: [
+                    "Untitled design (14).png",
+                    "Untitled design (12).png",
+                    "Untitled design (13).png",
+                    "SPARKS.png",
+                    "oft.png",
+                    "Simply Graphic (3).png"
+                ]
+            },
+            {
+                id: 5,
+                title: "Product Mockups",
+                category: "mockups",
+                image: "Posters (9).png",
+                description: "Created custom T-shirt designs, packaging, and product mockups for brands and events. These designs showcase how the final products would look in real-world applications, helping clients visualize the end result and make informed decisions about their branding and marketing materials.",
+                images: [
+                    "TRAVEL LOGO.jpg",
+                    "TRAVEL T SHIERT.jpg",
+                    "Untitled-5.jpg",
+                    "TRAVEL BACK.jpg",
+                    "LUFFY LOGO.jpg",
+                    "LUFFY 1.jpg",
+                    "FRONT SIDE.jpg",
+                    "LUFFY TSHIRT BACK SIDE.jpg",
+                    "poster og.jpg",
+                    "Hoodie print.jpg",
+                    "2.jpg",
+                    "Black and White Circle Professional Stamp Logo (11).png",
+                    "Product Mockup.jpg",
+                    "Untitled design (12).png",
+                    "White Orange Simple Pattern 3D Food Box Packaging Mockup Pinterest Pin (2).png"
+                ]
+            },
+            {
+                id: 6,
+                title: "YouTube Thumbnails",
+                category: "thumbnails",
+                image: "Posters (13).png",
+                description: "Designed engaging YouTube thumbnails that increase click-through rates. Each thumbnail is optimized for visibility at small sizes while maintaining visual appeal and clearly communicating the video's content. These designs use strategic composition, contrasting colors, and compelling text to attract viewers.",
+                images: [
+                    "CAT 2025 (1).png",
+                    "JEE 2025.png",
+                ]
+            }
+        ];
+
+        // DOM Elements
+        const portfolioGrid = document.querySelector('.portfolio-grid');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const modal = document.getElementById('projectModal');
+        const closeModal = document.querySelector('.close-modal');
+        const projectTitle = document.getElementById('projectTitle');
+        const projectCategory = document.getElementById('projectCategory');
+        const projectGallery = document.getElementById('projectGallery');
+        const projectDescription = document.getElementById('projectDescription');
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Display Portfolio Items
+        function displayPortfolioItems(items) {
+            portfolioGrid.innerHTML = '';
+            
+            items.forEach(item => {
+                const portfolioItem = document.createElement('div');
+                portfolioItem.className = `portfolio-item ${item.category}`;
+                portfolioItem.innerHTML = `
+                    <div class="portfolio-img">
+                        <img src="${item.image}" alt="${item.title}">
+                    </div>
+                    <div class="portfolio-info">
+                        <h3>${item.title}</h3>
+                        <p>${item.category.charAt(0).toUpperCase() + item.category.slice(1)}</p>
+                    </div>
+                    <div class="portfolio-overlay">
+                        <a href="#" class="view-project" data-id="${item.id}">
+                            <i class="fas fa-eye"></i>
+                        </a>
+                        <a href="#">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </div>
+                `;
+                portfolioGrid.appendChild(portfolioItem);
+            });
+            
+            // Add event listeners to view project buttons
+            document.querySelectorAll('.view-project').forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const id = parseInt(this.getAttribute('data-id'));
+                    openProjectModal(id);
+                });
+            });
+        }
+
+        // Filter Portfolio Items
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const filter = this.getAttribute('data-filter');
+                
+                if (filter === 'all') {
+                    displayPortfolioItems(portfolioItems);
+                } else {
+                    const filteredItems = portfolioItems.filter(item => item.category === filter);
+                    displayPortfolioItems(filteredItems);
+                }
+            });
+        });
+
+        // Open Project Modal
+        function openProjectModal(id) {
+            const project = portfolioItems.find(item => item.id === id);
+            
+            if (project) {
+                projectTitle.textContent = project.title;
+                projectCategory.textContent = project.category.charAt(0).toUpperCase() + project.category.slice(1);
+                projectDescription.textContent = project.description;
+                
+                // Clear previous gallery items
+                projectGallery.innerHTML = '';
+                
+                // Add new gallery items
+                project.images.forEach(image => {
+                    const galleryItem = document.createElement('div');
+                    galleryItem.className = 'project-image';
+                    galleryItem.innerHTML = `<img src="${image}" alt="${project.title}">`;
+                    projectGallery.appendChild(galleryItem);
+                });
+                
+                // Show modal
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        // Close Modal
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+            document.body.style.overflow = 'auto';
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Mobile Navigation Toggle
+        hamburger.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+            this.classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', function() {
+                navLinks.classList.remove('active');
+                hamburger.classList.remove('fa-times');
+            });
+        });
+
+        // Initialize Portfolio
+        displayPortfolioItems(portfolioItems);
+
+        // EmailJS Integration
+        emailjs.init("y7DpD98_YPgAPOwYI");
+       
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.textContent;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            
+            // Get form data
+            const formData = {
+                name: this.querySelector('input[type="text"]').value,
+                email: this.querySelector('input[type="email"]').value,
+                subject: this.querySelectorAll('input[type="text"]')[1].value,
+                message: this.querySelector('textarea').value,
+                date: new Date().toLocaleString()
+            };
+            
+            // Send email
+            emailjs.send("service_w5wvfgh","template_ympu9bd", formData)
+                .then(function(response) {
+                    alert('✅ Message sent successfully!');
+                    document.getElementById('contactForm').reset();
+                }, function(error) {
+                    alert('❌ Error: ' + error.text);
+                })
+                .finally(function() {
+                    submitBtn.innerHTML = originalText;
+                    submitBtn.disabled = false;
+                });
+        });
+    </script>
+</body>
+</html>
